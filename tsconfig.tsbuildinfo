@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/format.ts","./src/main.tsx","./src/types.ts","./src/components/assessmentcard.tsx","./src/components/availabilitychart.tsx","./src/components/lookupcards.tsx","./src/components/markdown.tsx","./src/components/quickcheck.tsx","./src/components/sidepanel.tsx"],"version":"5.9.3"}
