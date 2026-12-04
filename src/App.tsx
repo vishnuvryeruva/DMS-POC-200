@@ -109,7 +109,7 @@ export default function App() {
   const samples = status?.sampleMaterials ?? [];
   const suggestions = [
     ...samples
-      .filter((m) => ['1000001', '1000002', '1000003', '1000006'].includes(m.material))
+      .filter((m) => ['3240955-11', 'K11LT_DEWM', '04.037.125S', '3544250-12'].includes(m.material))
       .map((m) => ({
         label: m.scenario,
         prompt: `Can we promise ${m.exampleQuantity} ${m.unit} of material ${m.material} at plant ${m.plant} by ${shortDate(m.exampleDate)}?`,
@@ -249,7 +249,7 @@ export default function App() {
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKeyDown}
               rows={1}
-              placeholder="e.g. Can we promise 20 EA of material 1000002 at plant 1000 by next Friday?"
+              placeholder="e.g. Can we promise 20 EA of material K11LT_DEWM at plant BEV5 by next Friday?"
               aria-label="Message"
             />
             <button className="btn send" onClick={() => send(input)} disabled={busy || !input.trim()}>

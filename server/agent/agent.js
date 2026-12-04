@@ -18,7 +18,7 @@ function pickContext(source = {}) {
 
 function exampleQuestion(today, isMock) {
   return isMock
-    ? `How reliable is the promise for material 1000002, plant 1000, 20 EA, requested ${today}?`
+    ? `How reliable is the promise for material K11LT_DEWM, plant BEV5, 20 EA, requested ${today}?`
     : 'How reliable is the promise for material <material>, plant <plant>, <qty> EA, requested <YYYY-MM-DD>?';
 }
 

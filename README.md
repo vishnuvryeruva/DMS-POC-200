@@ -32,15 +32,15 @@ Production-style: `npm run build && npm start` and open http://localhost:3000.
 
 Mock mode simulates the two OData services (including CSRF handling and SAP error payloads) and OMP. Dates are relative to today.
 
-| Material / plant | Scenario | Expected rating |
+| Material / plant (from `export_data.md`) | Scenario | Expected rating |
 |---|---|---|
-| 1000001 / 1000 | Healthy stock, full confirmation | High |
-| 1000002 / 1000 | Low stock, receipt in ~2 weeks - partial | Medium |
-| 1000003 / 1000 | Backordered, full qty on a later date | Medium |
-| 1000004 / 1000 | Stock available but product allocation caps the confirmation | Medium |
-| 1000005 / 1000 | No SAP supply, only an OMP planned order | Low |
-| 1000006 / 2000 | aATP service returns 503 - fail-safe | Low |
-| 1000007 / 1000 | Availability and ATP disagree - needs a documented assumption | Medium |
+| 3240955-11 / BEV5 | Healthy stock, full confirmation | High |
+| K11LT_DEWM / BEV5 | Low stock, receipt in ~2 weeks - partial | Medium |
+| 04.037.125S / BEV5 | Backordered, full qty on a later date | Medium |
+| LSR663 / BEV5 | Stock available but product allocation caps the confirmation | Medium |
+| MCP496H-16 / BEV5 | No SAP supply, only an OMP planned order | Low |
+| 3544250-12 / BEE5 | aATP service returns 503 - fail-safe | Low |
+| 8557H-21 / BEV5 | Availability and ATP disagree - needs a documented assumption | Medium |
 
 ## Reliability rules
 

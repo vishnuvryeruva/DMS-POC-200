@@ -27,7 +27,7 @@ export default function QuickCheck({ initial, disabled, onSubmit }: Props) {
     <form className="quick" onSubmit={submit}>
       <label>
         Material
-        <input value={material} onChange={(e) => setMaterial(e.target.value)} placeholder="e.g. 1000001" />
+        <input value={material} onChange={(e) => setMaterial(e.target.value)} placeholder="e.g. 3240955-11" />
       </label>
       <label className="narrow">
         Plant / DC

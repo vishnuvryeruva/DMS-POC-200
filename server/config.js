@@ -1,4 +1,12 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Prefer repo-root .env (Sales_DMS_POC_DMS200/.env), then local DMS-POC-200/.env.
+const here = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(here, '../../.env') });
+dotenv.config({ path: path.resolve(here, '../.env') });
+
 
 function str(name, fallback = '') {
   const value = process.env[name];

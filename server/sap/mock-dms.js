@@ -1,6 +1,10 @@
 /**
  * Simulated DMS OTC MT2 system for local development and demos.
  *
+ * Material / plant pairs are drawn from export_data.md (live DMS-200 sales docs) so demos
+ * look like real MedTech SKUs while SAP auth is still blocked. Stock/receipt/OMP figures
+ * are still scenario fixtures (the export has no ATP quantities).
+ *
  * Exposed as a transport so mock mode runs the same OData client, CSRF handling and response
  * normalizers as live mode. Responses use the field names of the S/4HANA services:
  *   API_PRODUCT_AVAILY_INFO     ProductMRPArea(...)/SAP__self.DetmAvailabilityTimeSeries
@@ -13,9 +17,9 @@ import { addDays, todayIso, toIsoDate } from '../lib/dates.js';
 
 export const MOCK_CATALOG = [
   {
-    material: '1000001',
-    plant: '1000',
-    description: 'Surgical stapler reload, 60 mm (sample)',
+    material: '3240955-11',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (high volume ZOR line)',
     unit: 'EA',
     stock: 1200,
     receipts: [{ inDays: 14, qty: 500 }],
@@ -24,9 +28,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 50, inDays: 7 },
   },
   {
-    material: '1000002',
-    plant: '1000',
-    description: 'Titanium bone screw 4.5 mm (sample)',
+    material: 'K11LT_DEWM',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (shipping / TU scenarios)',
     unit: 'EA',
     stock: 8,
     receipts: [{ inDays: 12, qty: 40 }],
@@ -35,9 +39,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 20, inDays: 5 },
   },
   {
-    material: '1000003',
-    plant: '1000',
-    description: 'Tibial insert, size 5 (sample)',
+    material: '04.037.125S',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (ZOR test SKU)',
     unit: 'EA',
     stock: 0,
     receipts: [{ inDays: 9, qty: 60 }],
@@ -46,9 +50,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 10, inDays: 3 },
   },
   {
-    material: '1000004',
-    plant: '1000',
-    description: 'Absorbable suture 3-0, box of 36 (sample)',
+    material: 'LSR663',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (multi-item ZOR)',
     unit: 'EA',
     stock: 500,
     receipts: [],
@@ -58,9 +62,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 60, inDays: 4 },
   },
   {
-    material: '1000005',
-    plant: '1000',
-    description: 'Acetabular shell, 52 mm (sample)',
+    material: 'MCP496H-16',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (OMP test lines)',
     unit: 'EA',
     stock: 0,
     receipts: [],
@@ -69,9 +73,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 5, inDays: 10 },
   },
   {
-    material: '1000006',
-    plant: '2000',
-    description: 'Spinal rod 5.5 x 480 mm (sample)',
+    material: '3544250-12',
+    plant: 'BEE5',
+    description: 'DMS-200 export material (BEE5 plant)',
     unit: 'EA',
     stock: 300,
     receipts: [],
@@ -81,9 +85,9 @@ export const MOCK_CATALOG = [
     example: { quantity: 15, inDays: 6 },
   },
   {
-    material: '1000007',
-    plant: '1000',
-    description: 'Wound closure strip kit (sample)',
+    material: '8557H-21',
+    plant: 'BEV5',
+    description: 'DMS-200 export material (OMP / error cases)',
     unit: 'EA',
     stock: 100,
     receipts: [],

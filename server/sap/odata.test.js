@@ -73,13 +73,13 @@ function liveDeps(auth) {
 test('direct mode with basic auth performs the CSRF handshake and calls both actions', async () => {
   seen.length = 0;
   const deps = liveDeps({ type: 'basic', username: 'ATP_USER', password: 'pw' });
-  const a = await assessPromise({ material: '1000002', plant: '1000', quantity: 20, requestedDate: addDays(todayIso(), 5) }, deps);
+  const a = await assessPromise({ material: 'K11LT_DEWM', plant: 'BEV5', quantity: 20, requestedDate: addDays(todayIso(), 5) }, deps);
 
   assert.equal(a.dataSource, 'live');
   assert.equal(a.rating, 'Medium');
   const actionCalls = seen.filter((s) => s.method === 'POST').map((s) => decodeURIComponent(s.path));
-  assert.ok(actionCalls.some((p) => p.endsWith("ProductMRPArea(Product='1000002',MRPArea='1000')/SAP__self.DetmAvailabilityTimeSeries")));
-  assert.ok(actionCalls.some((p) => p.endsWith("RlvtProductPlant(Product='1000002',Plant='1000')/SAP__self.CheckAvailabilityWithoutResvn")));
+  assert.ok(actionCalls.some((p) => p.endsWith("ProductMRPArea(Product='K11LT_DEWM',MRPArea='BEV5')/SAP__self.DetmAvailabilityTimeSeries")));
+  assert.ok(actionCalls.some((p) => p.endsWith("RlvtProductPlant(Product='K11LT_DEWM',Plant='BEV5')/SAP__self.CheckAvailabilityWithoutResvn")));
   assert.ok(seen.some((s) => s.method === 'GET' && s.headers['x-csrf-token'] === 'Fetch'));
   assert.equal(a.evidence.atp.request.body.ProductAvailabilityUTCDateTime, `${addDays(todayIso(), 5)}T18:00:00Z`);
   assert.equal(a.evidence.atp.request.body._DocumentAttributes._Characteristics.length, 4);
@@ -87,13 +87,13 @@ test('direct mode with basic auth performs the CSRF handshake and calls both act
 
 test('direct mode with OAuth2 client credentials (CPI-style) fetches and uses a bearer token', async () => {
   const deps = liveDeps({ type: 'oauth2_client_credentials', tokenUrl: `${baseUrl}/oauth/token`, clientId: 'cid', clientSecret: 'secret' });
-  const a = await assessPromise({ material: '1000001', plant: '1000', quantity: 5, requestedDate: addDays(todayIso(), 2) }, deps);
+  const a = await assessPromise({ material: '3240955-11', plant: 'BEV5', quantity: 5, requestedDate: addDays(todayIso(), 2) }, deps);
   assert.equal(a.rating, 'High');
 });
 
 test('wrong credentials surface as an auth failure and a Low rating', async () => {
   const deps = liveDeps({ type: 'basic', username: 'ATP_USER', password: 'wrong' });
-  const a = await assessPromise({ material: '1000001', plant: '1000', quantity: 5, requestedDate: addDays(todayIso(), 2) }, deps);
+  const a = await assessPromise({ material: '3240955-11', plant: 'BEV5', quantity: 5, requestedDate: addDays(todayIso(), 2) }, deps);
   assert.equal(a.rating, 'Low');
   assert.equal(a.evidence.atp.error.kind, 'auth');
   assert.match(a.evidence.atp.error.message, /^HTTP 401: received an HTML page/);

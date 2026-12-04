@@ -24,11 +24,11 @@ const post = (path, body) =>
 
 test('chat answers a full question with an assessment card and keeps context for follow-ups', async () => {
   const date = addDays(todayIso(), 5);
-  const first = await post('/chat', { message: `How reliable is the promise for material 1000002, plant 1000, 20 EA, requested ${date}?` });
+  const first = await post('/chat', { message: `How reliable is the promise for material K11LT_DEWM, plant BEV5, 20 EA, requested ${date}?` });
   assert.equal(first.status, 200);
   assert.equal(first.body.engine, 'rules');
   assert.equal(first.body.assessments[0].rating, 'Medium');
-  assert.deepEqual(first.body.context, { material: '1000002', plant: '1000', quantity: 20, unit: 'EA', requestedDate: date });
+  assert.deepEqual(first.body.context, { material: 'K11LT_DEWM', plant: 'BEV5', quantity: 20, unit: 'EA', requestedDate: date });
 
   const followUp = await post('/chat', { message: 'what about 5?', context: first.body.context });
   assert.equal(followUp.body.assessments[0].rating, 'High');
@@ -36,14 +36,14 @@ test('chat answers a full question with an assessment card and keeps context for
 });
 
 test('chat asks for missing inputs instead of guessing', async () => {
-  const reply = await post('/chat', { message: 'is material 1000001 ok for 10 EA?' });
+  const reply = await post('/chat', { message: 'is material 3240955-11 ok for 10 EA?' });
   assert.equal(reply.body.assessments.length, 0);
   assert.match(reply.body.responseText, /plant/);
   assert.match(reply.body.responseText, /requested date/);
 });
 
 test('assess endpoint validates and status reports the mock connection', async () => {
-  const bad = await post('/assess', { material: '1000001' });
+  const bad = await post('/assess', { material: '3240955-11' });
   assert.equal(bad.status, 400);
   const status = await fetch(`${url}/status`).then((r) => r.json());
   assert.equal(status.sap.mode, 'mock');

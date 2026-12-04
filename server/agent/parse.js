@@ -118,7 +118,7 @@ export function parseRequest(message, { today }) {
     if (bare) fields.material = bare;
   }
   if (!fields.plant) {
-    const atPlant = take(state, /\bat\s+([A-Z]{0,2}\d{2,4})\b/i);
+    const atPlant = take(state, /\bat\s+([A-Z0-9]{2,4})\b/i);
     if (atPlant) fields.plant = atPlant.toUpperCase();
   }
   if (fields.quantity === undefined) {
